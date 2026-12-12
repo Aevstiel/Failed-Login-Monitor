@@ -180,6 +180,7 @@ st.markdown(
     ">
         {cards}
     </div>
+    <br>
     """,
     unsafe_allow_html=True
 )
@@ -187,16 +188,31 @@ st.markdown(
 
 # Team members
 st.subheader("Team Members")
+st.caption("8 members · Project team")
 
-st.markdown("""
-| # | Name | Student ID | Specialization |
-|---:|---|---:|---|
-| 1 | انس محمود مصطفي فتحي | 8261791 | Cybersecurity |
-| 2 | مازن محمد عثمان يوسف | 8261889 | Cybersecurity |
-| 3 | محمد ايمن السيد هشام | 8261360 | Data Science |
-| 4 | اشرف حسن عبد الحميد عبد الله | 82611430 | Cybersecurity |
-| 5 | خالد منصور رزق على المعداوى | 82611453 | Intelligent Systems |
-| 6 | عبد الرحمن عمرو عبد الرداد | 82611371 | Cybersecurity |
-| 7 | منه الله رضا صادق الداجن | 82611258 | Data Science |
-| 8 | احمد مجدي عبده حامد | 8261581 | Cybersecurity |
-""")
+team_members = [
+    ("انس محمود مصطفي فتحي", "8261791", "Cybersecurity"),
+    ("مازن محمد عثمان يوسف", "8261889", "Cybersecurity"),
+    ("محمد ايمن السيد هشام", "8261360", "Data Science"),
+    ("اشرف حسن عبد الحميد عبد الله", "82611430", "Cybersecurity"),
+    ("خالد منصور رزق على المعداوى", "82611453", "Intelligent Systems"),
+    ("عبد الرحمن عمرو عبد الرداد", "82611371", "Cybersecurity"),
+    ("منه الله رضا صادق الداجن", "82611258", "Data Science"),
+    ("احمد مجدي عبده حامد", "8261581", "Cybersecurity"),
+]
+
+for start in range(0, len(team_members), 2):
+    cols = st.columns(2, gap="small")
+
+    for col, (name, student_id, specialization) in zip(
+        cols, team_members[start:start + 2]
+    ):
+        member_number = team_members.index(
+            (name, student_id, specialization)
+        ) + 1
+
+        with col:
+            with st.container(border=True):
+                st.caption(f"MEMBER {member_number:02d}")
+                st.markdown(f"**{name}**")
+                st.caption(f"{student_id} · {specialization}")
