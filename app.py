@@ -1,78 +1,169 @@
+
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
 
-AMBER, RED = 4, 7  # Classroom thresholds, in activity points per minute
+st.set_page_config(
+    page_title="Failed-Login Activity Monitor",
+    page_icon="🔐"
+)
+
+# Classroom alert thresholds (activity points per minute)
+AMBER, RED = 4, 7
 
 
+# Mathematical model
 def y(x):
     return 0.5 * x**2 + 2 * x + 5
 
 
+# First derivative
 def dy(x):
     return x + 2
 
 
-st.set_page_config(page_title="Failed-Login Activity Monitor", page_icon="🔐")
+# Generate sample data for minutes 0 through 7
+sample_x = list(range(8))
+sample_y = [y(t) for t in sample_x]
 
+
+# Header
 st.title("Failed-Login Activity Rate Monitor")
 st.caption("Project Specialization: Cybersecurity")
+st.caption(
+    "Simulated data only. "
+    "Not a production intrusion-detection system."
+)
 
-st.caption("Simulated data only. Not a production intrusion-detection system.")
-
+# Display mathematical model and derivative
 st.latex(r"y = 0.5x^2 + 2x + 5")
 st.latex(r"\frac{dy}{dx} = x + 2")
 
-x = st.slider("Time after monitoring starts (minutes)", 0, 7, 3)
 
+# Time selection
+selected_time = st.slider(
+    "Time after monitoring starts (minutes)",
+    min_value=0,
+    max_value=7,
+    value=3
+)
+
+
+# Sample data displayed as cards
 st.subheader("Sample Data")
 st.caption("Time → Calculated activity index")
 
 for start in range(0, len(sample_x), 4):
     cols = st.columns(4)
 
-    for col, x, y in zip(
+    for col, time_value, activity_value in zip(
         cols,
         sample_x[start:start+4],
         sample_y[start:start+4]
     ):
         with col:
             with st.container(border=True):
-                st.caption(f"{x} min")
-                st.markdown(f"### {y:.1f}")
+                st.caption(f"{time_value} min")
+                st.markdown(f"### {activity_value:.1f}")
 
+
+# Calculate results
 if st.button("Calculate", type="primary"):
-    value, rate = y(x), dy(x)
-    sx, sy = -2, y(-2)  # y' = 0 at x = -2, giving the minimum (−2, 3)
 
+    # Calculate activity and growth rate
+    value = y(selected_time)
+    rate = dy(selected_time)
+
+    # Find stationary point: dy/dx = 0
+    sx = -2
+    sy = y(sx)
+
+    # Display result cards
     a, b, c = st.columns(3)
-    a.metric("Activity index", f"{value:.2f}")
-    b.metric("Growth rate", f"{rate:.2f} points/min")
-    c.metric("Stationary point", f"({sx}, {sy:g})")
-    st.caption("This is a minimum, but x = -2 is outside the simulated interval (0–7 minutes).")
 
+    a.metric("Activity Index", f"{value:.2f}")
+    b.metric("Growth Rate", f"{rate:.2f} points/min")
+    c.metric("Stationary Point", f"({sx}, {sy:g})")
+
+    st.caption(
+        "The stationary point is a minimum, but x = -2 "
+        "is outside the simulated interval (0–7 minutes)."
+    )
+
+    # Educational alert based on growth rate
     if rate < AMBER:
-        st.success("GREEN: Activity is growing slowly in this classroom model.")
+        st.success(
+            "GREEN: Activity is growing slowly "
+            "in this classroom model."
+        )
     elif rate < RED:
-        st.warning("AMBER: Activity growth is increasing. Keep monitoring the model.")
+        st.warning(
+            "AMBER: Activity growth is increasing. "
+            "Keep monitoring the model."
+        )
     else:
-        st.error("RED: Rapid activity growth according to the classroom threshold.")
+        st.error(
+            "RED: Rapid activity growth according "
+            "to the classroom threshold."
+        )
 
-    st.write(f"At minute {x}, the rate is {rate:.2f} points/min; at minute 0, it was {dy(0):.2f}. The rate has increased by {rate - dy(0):.2f} points/min.")
+    # Compare growth rates at two different times
+    initial_rate = dy(0)
+    difference = rate - initial_rate
 
-    # Extend the graph left to show the theoretical minimum at x = -2.
+    st.write(
+        f"At minute {selected_time}, the growth rate is "
+        f"{rate:.2f} points/min. At minute 0, it was "
+        f"{initial_rate:.2f} points/min. "
+        f"The rate has increased by {difference:.2f} points/min."
+    )
+
+    # Plot the mathematical model
+    # Extend left to include the theoretical minimum
     px = np.linspace(-2.5, 7, 200)
+
     fig, ax = plt.subplots()
+
     ax.plot(px, y(px), label="Activity model")
-    ax.scatter(x, value, label="Selected time", zorder=3)
-    ax.scatter(sx, sy, marker="*", s=140, label="Minimum (outside interval)", zorder=4)
-    ax.set(xlabel="Time (minutes)", ylabel="Activity index", title="Failed-Login Activity Model")
+
+    ax.scatter(
+        selected_time,
+        value,
+        label="Selected time",
+        zorder=3
+    )
+
+    ax.scatter(
+        sx,
+        sy,
+        marker="*",
+        s=140,
+        label="Minimum (outside interval)",
+        zorder=4
+    )
+
+    ax.set(
+        xlabel="Time (minutes)",
+        ylabel="Activity index",
+        title="Failed-Login Activity Model"
+    )
+
     ax.grid(True)
     ax.legend()
+
     st.pyplot(fig)
+    plt.close(fig)
 
-st.caption("Thresholds: GREEN < 4, AMBER = 4 to less than 7, RED ≥ 7 points/min. These are teaching thresholds, not real security rules.")
 
+# Alert threshold explanation
+st.caption(
+    "Thresholds: GREEN < 4, AMBER = 4 to less than 7, "
+    "RED ≥ 7 points/min. These are teaching thresholds, "
+    "not real security rules."
+)
+
+
+# Team members
 st.subheader("Team Members")
 
 st.markdown("""
