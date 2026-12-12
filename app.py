@@ -66,11 +66,11 @@ st.subheader("Team Members")
 st.markdown("""
 | # | Name | Student ID | Specialization |
 |---:|---|---:|---|
-| 1 | انس محمود مصطفي فتحي | 8261791 | Intelligent Cyber-Security |
-| 2 | مازن محمد عثمان يوسف | 8261889 | Intelligent Cyber-Security |
+| 1 | انس محمود مصطفي فتحي | 8261791 | Cybersecurity |
+| 2 | مازن محمد عثمان يوسف | 8261889 | Cybersecurity |
 | 3 | محمد ايمن السيد هشام | 8261360 | Data Science |
-| 4 | اشرف حسن عبد الحميد عبد الله | 82611430 | Intelligent Cyber-Security |
-| 5 | خالد منصور رزق على المعداوى | 82611453 | Intelligent System |
+| 4 | اشرف حسن عبد الحميد عبد الله | 82611430 | Cybersecurity |
+| 5 | خالد منصور رزق على المعداوى | 82611453 | Intelligent Systems |
 | 6 | عبد الرحمن عمرو عبد الرداد | 82611371 | Cybersecurity |
 | 7 | منه الله رضا صادق الداجن | 82611258 | Data Science |
 | 8 | احمد مجدي عبده حامد | 8261581 | Cybersecurity |
