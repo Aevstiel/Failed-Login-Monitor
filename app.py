@@ -18,21 +18,6 @@ st.set_page_config(page_title="Failed-Login Activity Monitor", page_icon="🔐")
 st.title("Failed-Login Activity Rate Monitor")
 st.caption("Project Specialization: Cybersecurity")
 
-st.subheader("Team Members")
-
-st.markdown("""
-| # | Name | Student ID | Specialization |
-|---:|---|---:|---|
-| 1 | انس محمود مصطفي فتحي | 8261791 | Intelligent Cyber-Security |
-| 2 | مازن محمد عثمان يوسف | 8261889 | Intelligent Cyber-Security |
-| 3 | محمد ايمن السيد هشام | 8261360 | Data Science |
-| 4 | اشرف حسن عبد الحميد عبد الله | 82611430 | Intelligent Cyber-Security |
-| 5 | خالد منصور رزق على المعداوى | 82611453 | Intelligent System |
-| 6 | عبد الرحمن عمرو عبد الرداد | 82611371 | Cybersecurity |
-| 7 | منه الله رضا صادق الداجن | 82611258 | Data Science |
-| 8 | احمد مجدي عبده حامد | 8261581 | Cybersecurity |
-""")
-
 st.caption("Simulated data only. Not a production intrusion-detection system.")
 
 st.latex(r"y=0.5x^2+2x+5 \\qquad \\frac{dy}{dx}=x+2")
@@ -74,3 +59,18 @@ if st.button("Calculate", type="primary"):
     st.pyplot(fig)
 
 st.caption("Thresholds: GREEN < 4, AMBER = 4 to less than 7, RED ≥ 7 points/min. These are teaching thresholds, not real security rules.")
+
+st.subheader("Team Members")
+
+st.markdown("""
+| # | Name | Student ID | Specialization |
+|---:|---|---:|---|
+| 1 | انس محمود مصطفي فتحي | 8261791 | Intelligent Cyber-Security |
+| 2 | مازن محمد عثمان يوسف | 8261889 | Intelligent Cyber-Security |
+| 3 | محمد ايمن السيد هشام | 8261360 | Data Science |
+| 4 | اشرف حسن عبد الحميد عبد الله | 82611430 | Intelligent Cyber-Security |
+| 5 | خالد منصور رزق على المعداوى | 82611453 | Intelligent System |
+| 6 | عبد الرحمن عمرو عبد الرداد | 82611371 | Cybersecurity |
+| 7 | منه الله رضا صادق الداجن | 82611258 | Data Science |
+| 8 | احمد مجدي عبده حامد | 8261581 | Cybersecurity |
+""")
