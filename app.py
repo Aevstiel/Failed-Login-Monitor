@@ -51,20 +51,42 @@ selected_time = st.slider(
 
 # Sample data displayed as cards
 st.subheader("Sample Data")
-st.caption("Time → Calculated activity index")
+st.caption("Simulated activity index over time")
 
-for start in range(0, len(sample_x), 4):
-    cols = st.columns(4)
+cards = ""
 
-    for col, time_value, activity_value in zip(
-        cols,
-        sample_x[start:start+4],
-        sample_y[start:start+4]
-    ):
-        with col:
-            with st.container(border=True):
-                st.caption(f"{time_value} min")
-                st.markdown(f"### {activity_value:.1f}")
+for time_value, activity_value in zip(sample_x, sample_y):
+    cards += f"""
+    <div style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 12px;
+        border: 1px solid rgba(128,128,128,0.25);
+        border-radius: 8px;
+        background: rgba(128,128,128,0.06);
+    ">
+        <span style="opacity: 0.7; font-size: 0.85rem;">
+            {time_value} min
+        </span>
+        <strong style="font-size: 1rem;">
+            {activity_value:.1f}
+        </strong>
+    </div>
+    """
+
+st.markdown(
+    f"""
+    <div style="
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    ">
+        {cards}
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 
 # Calculate results
