@@ -49,46 +49,6 @@ selected_time = st.slider(
 )
 
 
-# Sample data displayed as cards
-st.subheader("Sample Data")
-st.caption("Simulated activity index over time")
-
-cards = ""
-
-for time_value, activity_value in zip(sample_x, sample_y):
-    cards += f"""
-    <div style="
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 8px 12px;
-        border: 1px solid rgba(128,128,128,0.25);
-        border-radius: 8px;
-        background: rgba(128,128,128,0.06);
-    ">
-        <span style="opacity: 0.7; font-size: 0.85rem;">
-            {time_value} min
-        </span>
-        <strong style="font-size: 1rem;">
-            {activity_value:.1f}
-        </strong>
-    </div>
-    """
-
-st.markdown(
-    f"""
-    <div style="
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 8px;
-    ">
-        {cards}
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-
 # Calculate results
 if st.button("Calculate", type="primary"):
 
@@ -182,6 +142,46 @@ st.caption(
     "Thresholds: GREEN < 4, AMBER = 4 to less than 7, "
     "RED ≥ 7 points/min. These are teaching thresholds, "
     "not real security rules."
+)
+
+
+# Sample data displayed as cards
+st.subheader("Sample Data")
+st.caption("Simulated activity index over time")
+
+cards = ""
+
+for time_value, activity_value in zip(sample_x, sample_y):
+    cards += f"""
+    <div style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 12px;
+        border: 1px solid rgba(128,128,128,0.25);
+        border-radius: 8px;
+        background: rgba(128,128,128,0.06);
+    ">
+        <span style="opacity: 0.7; font-size: 0.85rem;">
+            {time_value} min
+        </span>
+        <strong style="font-size: 1rem;">
+            {activity_value:.1f}
+        </strong>
+    </div>
+    """
+
+st.markdown(
+    f"""
+    <div style="
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    ">
+        {cards}
+    </div>
+    """,
+    unsafe_allow_html=True
 )
 
 
