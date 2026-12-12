@@ -25,9 +25,21 @@ st.latex(r"\frac{dy}{dx} = x + 2")
 
 x = st.slider("Time after monitoring starts (minutes)", 0, 7, 3)
 
-st.subheader("Sample data")
-rows = "\n".join(f"| {t} | {y(t):.1f} |" for t in range(8))
-st.markdown("| Time (minutes) | Activity index |\n|---:|---:|\n" + rows)
+st.subheader("Sample Data")
+st.caption("Time → Calculated activity index")
+
+for start in range(0, len(sample_x), 4):
+    cols = st.columns(4)
+
+    for col, x, y in zip(
+        cols,
+        sample_x[start:start+4],
+        sample_y[start:start+4]
+    ):
+        with col:
+            with st.container(border=True):
+                st.caption(f"{x} min")
+                st.markdown(f"### {y:.1f}")
 
 if st.button("Calculate", type="primary"):
     value, rate = y(x), dy(x)
