@@ -20,7 +20,8 @@ st.caption("Project Specialization: Cybersecurity")
 
 st.caption("Simulated data only. Not a production intrusion-detection system.")
 
-st.latex(r"y=0.5x^2+2x+5 \\qquad \\frac{dy}{dx}=x+2")
+st.latex(r"y = 0.5x^2 + 2x + 5")
+st.latex(r"\frac{dy}{dx} = x + 2")
 
 x = st.slider("Time after monitoring starts (minutes)", 0, 7, 3)
 
