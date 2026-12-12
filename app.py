@@ -82,7 +82,7 @@ if st.button("Calculate", type="primary"):
     a, b, c = st.columns(3)
 
     a.metric("Activity Index", f"{value:.2f}")
-    b.metric("Growth Rate", f"{rate:.2f} points/min")
+    b.metric("Growth Rate", f"{rate:.2f}")
     c.metric("Stationary Point", f"({sx}, {sy:g})")
 
     st.caption(
