@@ -13,7 +13,7 @@ AMBER, RED = 4, 7
 
 # Mathematical model
 def y(x):
-    return 0.5 * x**4 + 2 * x + 4
+    return 0.5 * x**2 + 2 * x + 5
 
 
 # First derivative
@@ -35,7 +35,7 @@ st.caption(
 )
 
 # Display mathematical model and derivative
-st.latex(r"y = 0.5x^4 + 2x + 4")
+st.latex(r"y = 0.5x^2 + 2x + 5")
 st.latex(r"\frac{dy}{dx} = x + 2")
 
 
